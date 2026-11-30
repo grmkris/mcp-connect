@@ -26,6 +26,16 @@ Every remote MCP app needs the same setup instructions for Claude, ChatGPT, Grok
 2. Read `registry.json` (or import `@grmkris/mcp-connect` types + deep-link builders).
 3. Render `steps[]` using your own UI components and translations, displaying each `step.media.image` (or `step.media.video`) with positioned overlays from `overlays[]` (`left: x * 100%`, `top: y * 100%`, `width: w * 100%`, `height: h * 100%`) filled via `interpolateTemplate(overlay.template, server)`.
 
+## Exporting parameterized walkthrough videos
+
+Generate crisp 30 fps H.264 looping MP4 walkthroughs customized with **your** app name and MCP URL (typing live into the real empty-modal captures for Claude, ChatGPT, Grok, Mistral, and Devin):
+
+```bash
+bun run export --name "Swarmm" --url "https://swarmm.app/mcp" --out ./out --posters
+```
+
+Requires `python3` with `Pillow` and `ffmpeg`. Pass `--clients claude,chatgpt` to export a subset.
+
 ## Updating a client when its UI changes
 
 See [`clients/README.md`](./clients/README.md) for capture guidelines, crop/overlay conventions, and `bun run optimize`.

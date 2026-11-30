@@ -26,7 +26,8 @@
     "validate": "bun run scripts/validate.ts",
     "test": "bun test",
     "check": "bun run validate && bun test",
-    "optimize": "bun run scripts/optimize-media.ts"
+    "optimize": "bun run scripts/optimize-media.ts",
+    "export": "bun run scripts/export.ts"
   },
   "devDependencies": {
     "@types/bun": "latest",
