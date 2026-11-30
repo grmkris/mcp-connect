@@ -4,7 +4,7 @@
  *
  * Usage:
  *   bun run export --name "Swarmm" --url "https://swarmm.app/mcp" --out ./out
- *   bun run export --name "My App" --url "https://myapp.com/mcp" --out ./out --clients claude,chatgpt --posters
+ *   bun run export --name "My App" --url "https://myapp.com/mcp" --out ./out --clients claude,chatgpt --posters --gif
  */
 import { resolve } from 'node:path'
 

@@ -10,8 +10,22 @@ Every remote MCP app needs the same setup instructions for Claude, ChatGPT, Grok
     <td><img src="./examples/chatgpt-demo.gif" alt="Parameterized ChatGPT custom MCP server walkthrough exported for Acme" width="420" /></td>
   </tr>
   <tr>
-    <td align="center"><sub>Generated with <code>bun run export --name "Acme" --url "https://mcp.acme.dev/mcp"</code></sub></td>
-    <td align="center"><sub>Same empty-modal masters — also covers Grok, Mistral, and Devin</sub></td>
+    <td align="center"><sub><strong>Claude</strong></sub></td>
+    <td align="center"><sub><strong>ChatGPT</strong></sub></td>
+  </tr>
+  <tr>
+    <td><img src="./examples/grok-demo.gif" alt="Parameterized Grok custom connector walkthrough exported for Acme" width="420" /></td>
+    <td><img src="./examples/mistral-demo.gif" alt="Parameterized Mistral Le Chat custom connector walkthrough exported for Acme" width="420" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><strong>Grok</strong></sub></td>
+    <td align="center"><sub><strong>Mistral Le Chat</strong></sub></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><img src="./examples/devin-demo.gif" alt="Parameterized Devin custom MCP walkthrough exported for Acme" width="420" /></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><sub><strong>Devin</strong> · All 5 generated with <code>bun run export --name "Acme" --url "https://mcp.acme.dev/mcp" --gif</code></sub></td>
   </tr>
 </table>
 
@@ -42,10 +56,10 @@ Every remote MCP app needs the same setup instructions for Claude, ChatGPT, Grok
 Generate crisp 30 fps H.264 looping MP4 walkthroughs customized with **your** app name and MCP URL (typing live into the real empty-modal captures for Claude, ChatGPT, Grok, Mistral, and Devin):
 
 ```bash
-bun run export --name "Swarmm" --url "https://swarmm.app/mcp" --out ./out --posters
+bun run export --name "Swarmm" --url "https://swarmm.app/mcp" --out ./out --posters --gif
 ```
 
-Requires `python3` with `Pillow` and `ffmpeg`. Pass `--clients claude,chatgpt` to export a subset.
+Requires `python3` with `Pillow` and `ffmpeg`. Pass `--clients claude,chatgpt` to export a subset, `--posters` for completed-state WebP thumbnails, and `--gif` for palette-optimized looping GIFs.
 
 ## Updating a client when its UI changes
 

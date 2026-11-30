@@ -259,6 +259,9 @@ def render_client_video(
     server_url: str,
     out_mp4: Path,
     out_poster: Path | None = None,
+    out_gif: Path | None = None,
+    gif_width: int = 840,
+    gif_fps: int = 15,
 ) -> dict[str, Any]:
     steps = client.get("steps", [])
     if len(steps) < 2 or "media" not in steps[0] or "media" not in steps[1]:
@@ -414,10 +417,37 @@ def render_client_video(
     if out_poster is not None and poster_frame is not None:
         poster_frame.convert("RGB").save(out_poster, "WEBP", quality=86, method=6)
 
+    gif_bytes = None
+    if out_gif is not None:
+        vf = (
+            f"fps={gif_fps},scale={gif_width}:-1:flags=lanczos,"
+            "split[s0][s1];[s0]palettegen=max_colors=128:stats_mode=diff[p];"
+            "[s1][p]paletteuse=dither=bayer:bayer_scale=3:diff_mode=rectangle"
+        )
+        gif_cmd = [
+            "ffmpeg",
+            "-y",
+            "-loglevel",
+            "error",
+            "-i",
+            str(out_mp4),
+            "-vf",
+            vf,
+            "-loop",
+            "0",
+            str(out_gif),
+        ]
+        gif_rc = subprocess.run(gif_cmd).returncode
+        if gif_rc != 0:
+            raise RuntimeError(f"ffmpeg GIF export failed for {client['id']} (exit {gif_rc})")
+        gif_bytes = out_gif.stat().st_size
+
     return {
         "client": client["id"],
         "file": str(out_mp4),
         "bytes": out_mp4.stat().st_size,
+        "gifFile": str(out_gif) if out_gif is not None else None,
+        "gifBytes": gif_bytes,
         "width": CANVAS_W,
         "height": CANVAS_H,
         "durationSeconds": round(total_dur, 2),
@@ -431,6 +461,9 @@ def main() -> None:
     parser.add_argument("--out", required=True, help="Output directory")
     parser.add_argument("--clients", default="", help="Comma-separated client ids (default: all visual clients)")
     parser.add_argument("--posters", action="store_true", help="Also write completed-state WebP posters")
+    parser.add_argument("--gif", action="store_true", help="Also export palette-optimized looping GIFs")
+    parser.add_argument("--gif-width", type=int, default=840, help="Width in pixels for --gif exports (default: 840)")
+    parser.add_argument("--gif-fps", type=int, default=15, help="Frame rate for --gif exports (default: 15)")
     args = parser.parse_args()
 
     root = Path(__file__).resolve().parent.parent
@@ -447,9 +480,21 @@ def main() -> None:
             continue
         mp4_path = out_dir / f"{client['id']}.mp4"
         poster_path = (out_dir / f"{client['id']}.poster.webp") if args.posters else None
-        info = render_client_video(root, client, args.name, args.url, mp4_path, poster_path)
+        gif_path = (out_dir / f"{client['id']}.gif") if args.gif else None
+        info = render_client_video(
+            root,
+            client,
+            args.name,
+            args.url,
+            mp4_path,
+            poster_path,
+            out_gif=gif_path,
+            gif_width=args.gif_width,
+            gif_fps=args.gif_fps,
+        )
         results.append(info)
-        print(f"✓ {info['client']}: {info['file']} ({info['bytes'] // 1024} KB, {info['durationSeconds']}s)")
+        gif_note = f", GIF {info['gifBytes'] // 1024} KB" if info["gifBytes"] is not None else ""
+        print(f"✓ {info['client']}: {info['file']} ({info['bytes'] // 1024} KB, {info['durationSeconds']}s{gif_note})")
 
     if not results:
         print("No matching visual clients found.", file=sys.stderr)
