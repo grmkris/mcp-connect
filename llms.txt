@@ -50,8 +50,10 @@ Either install types + helpers (`npm install github:grmkris/mcp-connect` or `bun
   - Devin: `https://app.devin.ai`
 - **CLI / Config clients:** interpolate `cliTemplate` and `config` from `registry.json` for Claude Code, Codex, Grok CLI, Devin CLI, Windsurf, Zed, and OpenClaw & Hermes.
 
-## Step 4: Match the host app
+## Step 4: Match the host app & capabilities
 
+- Every client in `registry.json` includes a `capabilities` object (`streamableHttp`, `oauth`, `tools`, `resources`, `prompts`, `mcpApps`, `elicitation`, `skills`, `tasks` with values `yes` / `partial` / `no` / `unknown`).
+- If the host MCP server relies on **MCP Apps (`ui://` interactive UI)**, **Resources**, **Prompts**, **Elicitation**, **Skills**, or **Tasks**, use `capabilities` (or `filterClientsByCapability()` from `src/index.ts`) to badge or prioritize clients that support those features.
 - Render using the host repo's existing UI framework, styling system, and i18n/translations.
 - Keep `APP_NAME` and `MCP_URL` sourced from the app's existing config/constants rather than duplicating hardcoded strings.
 - Verify the exported video files load cleanly and deep links encode the exact `MCP_URL`.

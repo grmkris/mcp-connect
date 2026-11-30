@@ -84,9 +84,29 @@
         "media": { "$ref": "#/$defs/stepMedia" }
       }
     },
+    "capabilitySupport": {
+      "type": "string",
+      "enum": ["yes", "partial", "no", "unknown"]
+    },
+    "capabilities": {
+      "type": "object",
+      "required": ["streamableHttp", "oauth", "tools", "resources", "prompts", "mcpApps", "elicitation", "skills", "tasks"],
+      "additionalProperties": false,
+      "properties": {
+        "streamableHttp": { "$ref": "#/$defs/capabilitySupport" },
+        "oauth": { "$ref": "#/$defs/capabilitySupport" },
+        "tools": { "$ref": "#/$defs/capabilitySupport" },
+        "resources": { "$ref": "#/$defs/capabilitySupport" },
+        "prompts": { "$ref": "#/$defs/capabilitySupport" },
+        "mcpApps": { "$ref": "#/$defs/capabilitySupport" },
+        "elicitation": { "$ref": "#/$defs/capabilitySupport" },
+        "skills": { "$ref": "#/$defs/capabilitySupport" },
+        "tasks": { "$ref": "#/$defs/capabilitySupport" }
+      }
+    },
     "client": {
       "type": "object",
-      "required": ["id", "name", "maker", "kind", "lastVerified", "steps"],
+      "required": ["id", "name", "maker", "kind", "lastVerified", "capabilities", "steps"],
       "additionalProperties": false,
       "properties": {
         "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
@@ -101,6 +121,7 @@
           "items": { "type": "string", "enum": ["web", "mac", "windows", "linux", "ios", "android"] }
         },
         "lastVerified": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "capabilities": { "$ref": "#/$defs/capabilities" },
         "directUrl": { "type": "string", "minLength": 1 },
         "docsUrl": { "type": "string", "minLength": 1 },
         "deeplink": {

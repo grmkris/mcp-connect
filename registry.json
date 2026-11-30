@@ -8,14 +8,29 @@
       "name": "Claude",
       "maker": "Anthropic",
       "kind": "web-connector",
-      "platforms": ["web", "mac", "windows"],
+      "platforms": [
+        "web",
+        "mac",
+        "windows"
+      ],
       "lastVerified": "2026-11-30",
+      "capabilities": {
+        "streamableHttp": "yes",
+        "oauth": "yes",
+        "tools": "yes",
+        "resources": "yes",
+        "prompts": "yes",
+        "mcpApps": "yes",
+        "elicitation": "unknown",
+        "skills": "yes",
+        "tasks": "yes"
+      },
       "directUrl": "https://claude.ai/settings/connectors",
       "docsUrl": "https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp",
       "steps": [
         {
           "id": "open-add-connector",
-          "text": "Open Plugins (or Settings → Connectors), click Add, and choose Add custom connector.",
+          "text": "Open Plugins (or Settings \u2192 Connectors), click Add, and choose Add custom connector.",
           "media": {
             "image": "clients/claude/step-1-add-connector.webp",
             "width": 1200,
@@ -73,15 +88,30 @@
           }
         }
       ],
-      "note": "On Team and Enterprise plans, an organization owner adds custom connectors under Organization settings → Connectors before members connect."
+      "note": "On Team and Enterprise plans, an organization owner adds custom connectors under Organization settings \u2192 Connectors before members connect."
     },
     {
       "id": "chatgpt",
       "name": "ChatGPT",
       "maker": "OpenAI",
       "kind": "web-connector",
-      "platforms": ["web", "mac", "windows"],
+      "platforms": [
+        "web",
+        "mac",
+        "windows"
+      ],
       "lastVerified": "2026-11-30",
+      "capabilities": {
+        "streamableHttp": "yes",
+        "oauth": "yes",
+        "tools": "yes",
+        "resources": "partial",
+        "prompts": "no",
+        "mcpApps": "yes",
+        "elicitation": "unknown",
+        "skills": "partial",
+        "tasks": "unknown"
+      },
       "directUrl": "https://chatgpt.com/plugins",
       "docsUrl": "https://platform.openai.com/docs/mcp",
       "steps": [
@@ -151,8 +181,24 @@
       "name": "Grok",
       "maker": "xAI",
       "kind": "web-connector",
-      "platforms": ["web", "mac", "windows", "linux"],
+      "platforms": [
+        "web",
+        "mac",
+        "windows",
+        "linux"
+      ],
       "lastVerified": "2026-11-30",
+      "capabilities": {
+        "streamableHttp": "yes",
+        "oauth": "yes",
+        "tools": "yes",
+        "resources": "unknown",
+        "prompts": "unknown",
+        "mcpApps": "no",
+        "elicitation": "unknown",
+        "skills": "unknown",
+        "tasks": "unknown"
+      },
       "directUrl": "https://grok.com/connectors",
       "cliTemplate": "grok mcp add {{slug}} {{url}}",
       "steps": [
@@ -222,13 +268,26 @@
       "name": "Mistral Le Chat",
       "maker": "Mistral AI",
       "kind": "web-connector",
-      "platforms": ["web"],
+      "platforms": [
+        "web"
+      ],
       "lastVerified": "2026-11-30",
+      "capabilities": {
+        "streamableHttp": "yes",
+        "oauth": "yes",
+        "tools": "yes",
+        "resources": "unknown",
+        "prompts": "unknown",
+        "mcpApps": "no",
+        "elicitation": "yes",
+        "skills": "unknown",
+        "tasks": "unknown"
+      },
       "directUrl": "https://chat.mistral.ai/connections",
       "steps": [
         {
           "id": "open-connectors",
-          "text": "Open Connectors (Context → Connectors), click New connector, and choose Add custom connector.",
+          "text": "Open Connectors (Context \u2192 Connectors), click New connector, and choose Add custom connector.",
           "media": {
             "image": "clients/mistral/step-1-add-connector.webp",
             "width": 1200,
@@ -292,8 +351,23 @@
       "name": "Cursor",
       "maker": "Anysphere",
       "kind": "deeplink",
-      "platforms": ["mac", "windows", "linux"],
+      "platforms": [
+        "mac",
+        "windows",
+        "linux"
+      ],
       "lastVerified": "2026-11-30",
+      "capabilities": {
+        "streamableHttp": "yes",
+        "oauth": "yes",
+        "tools": "yes",
+        "resources": "yes",
+        "prompts": "yes",
+        "mcpApps": "yes",
+        "elicitation": "yes",
+        "skills": "unknown",
+        "tasks": "unknown"
+      },
       "docsUrl": "https://cursor.com/docs/mcp",
       "deeplink": "cursor",
       "config": {
@@ -312,8 +386,23 @@
       "name": "VS Code",
       "maker": "Microsoft",
       "kind": "deeplink",
-      "platforms": ["mac", "windows", "linux"],
+      "platforms": [
+        "mac",
+        "windows",
+        "linux"
+      ],
       "lastVerified": "2026-11-30",
+      "capabilities": {
+        "streamableHttp": "yes",
+        "oauth": "yes",
+        "tools": "yes",
+        "resources": "yes",
+        "prompts": "yes",
+        "mcpApps": "yes",
+        "elicitation": "yes",
+        "skills": "yes",
+        "tasks": "unknown"
+      },
       "docsUrl": "https://code.visualstudio.com/docs/copilot/chat/mcp-servers",
       "deeplink": "vscode",
       "config": {
@@ -332,8 +421,23 @@
       "name": "Goose",
       "maker": "Block",
       "kind": "deeplink",
-      "platforms": ["mac", "windows", "linux"],
+      "platforms": [
+        "mac",
+        "windows",
+        "linux"
+      ],
       "lastVerified": "2026-11-30",
+      "capabilities": {
+        "streamableHttp": "yes",
+        "oauth": "yes",
+        "tools": "yes",
+        "resources": "yes",
+        "prompts": "yes",
+        "mcpApps": "yes",
+        "elicitation": "yes",
+        "skills": "no",
+        "tasks": "unknown"
+      },
       "docsUrl": "https://block.github.io/goose/docs/getting-started/using-extensions",
       "deeplink": "goose",
       "steps": [
@@ -348,8 +452,23 @@
       "name": "LM Studio",
       "maker": "LM Studio",
       "kind": "deeplink",
-      "platforms": ["mac", "windows", "linux"],
+      "platforms": [
+        "mac",
+        "windows",
+        "linux"
+      ],
       "lastVerified": "2026-11-30",
+      "capabilities": {
+        "streamableHttp": "yes",
+        "oauth": "yes",
+        "tools": "yes",
+        "resources": "no",
+        "prompts": "no",
+        "mcpApps": "no",
+        "elicitation": "no",
+        "skills": "no",
+        "tasks": "no"
+      },
       "deeplink": "lm-studio",
       "config": {
         "file": "~/.lmstudio/mcp.json",
@@ -367,8 +486,22 @@
       "name": "Raycast",
       "maker": "Raycast",
       "kind": "deeplink",
-      "platforms": ["mac", "windows"],
+      "platforms": [
+        "mac",
+        "windows"
+      ],
       "lastVerified": "2026-11-30",
+      "capabilities": {
+        "streamableHttp": "yes",
+        "oauth": "yes",
+        "tools": "yes",
+        "resources": "unknown",
+        "prompts": "unknown",
+        "mcpApps": "no",
+        "elicitation": "unknown",
+        "skills": "unknown",
+        "tasks": "unknown"
+      },
       "docsUrl": "https://manual.raycast.com/model-context-protocol",
       "deeplink": "raycast",
       "steps": [
@@ -383,8 +516,23 @@
       "name": "Claude Code",
       "maker": "Anthropic",
       "kind": "cli",
-      "platforms": ["mac", "windows", "linux"],
+      "platforms": [
+        "mac",
+        "windows",
+        "linux"
+      ],
       "lastVerified": "2026-11-30",
+      "capabilities": {
+        "streamableHttp": "yes",
+        "oauth": "yes",
+        "tools": "yes",
+        "resources": "yes",
+        "prompts": "yes",
+        "mcpApps": "no",
+        "elicitation": "yes",
+        "skills": "yes",
+        "tasks": "yes"
+      },
       "cliTemplate": "claude mcp add --transport http {{slug}} {{url}}",
       "steps": [
         {
@@ -398,8 +546,23 @@
       "name": "Codex",
       "maker": "OpenAI",
       "kind": "cli",
-      "platforms": ["mac", "windows", "linux"],
+      "platforms": [
+        "mac",
+        "windows",
+        "linux"
+      ],
       "lastVerified": "2026-11-30",
+      "capabilities": {
+        "streamableHttp": "yes",
+        "oauth": "yes",
+        "tools": "yes",
+        "resources": "yes",
+        "prompts": "unknown",
+        "mcpApps": "no",
+        "elicitation": "yes",
+        "skills": "no",
+        "tasks": "unknown"
+      },
       "cliTemplate": "codex mcp add {{slug}} --url {{url}}\ncodex mcp login {{slug}}",
       "steps": [
         {
@@ -413,8 +576,24 @@
       "name": "Devin",
       "maker": "Cognition",
       "kind": "cli",
-      "platforms": ["web", "mac", "windows", "linux"],
+      "platforms": [
+        "web",
+        "mac",
+        "windows",
+        "linux"
+      ],
       "lastVerified": "2026-11-30",
+      "capabilities": {
+        "streamableHttp": "yes",
+        "oauth": "yes",
+        "tools": "yes",
+        "resources": "unknown",
+        "prompts": "yes",
+        "mcpApps": "no",
+        "elicitation": "unknown",
+        "skills": "unknown",
+        "tasks": "unknown"
+      },
       "directUrl": "https://app.devin.ai",
       "docsUrl": "https://docs.devin.ai",
       "cliTemplate": "devin mcp add --transport http {{slug}} {{url}}\ndevin mcp login {{slug}}",
@@ -425,7 +604,7 @@
       "steps": [
         {
           "id": "open-devin-mcps",
-          "text": "In Devin, open Customizations → MCPs, click +, and choose Add custom MCP (or run the Devin CLI commands below).",
+          "text": "In Devin, open Customizations \u2192 MCPs, click +, and choose Add custom MCP (or run the Devin CLI commands below).",
           "media": {
             "image": "clients/devin/step-1-add-mcp.webp",
             "width": 1200,
@@ -490,8 +669,23 @@
       "name": "Windsurf",
       "maker": "Cognition / Codeium",
       "kind": "config",
-      "platforms": ["mac", "windows", "linux"],
+      "platforms": [
+        "mac",
+        "windows",
+        "linux"
+      ],
       "lastVerified": "2026-11-30",
+      "capabilities": {
+        "streamableHttp": "yes",
+        "oauth": "yes",
+        "tools": "yes",
+        "resources": "yes",
+        "prompts": "unknown",
+        "mcpApps": "no",
+        "elicitation": "unknown",
+        "skills": "unknown",
+        "tasks": "unknown"
+      },
       "config": {
         "file": "~/.codeium/windsurf/mcp_config.json",
         "style": "mcpServers-serverUrl"
@@ -508,8 +702,22 @@
       "name": "Zed",
       "maker": "Zed Industries",
       "kind": "config",
-      "platforms": ["mac", "linux"],
+      "platforms": [
+        "mac",
+        "linux"
+      ],
       "lastVerified": "2026-11-30",
+      "capabilities": {
+        "streamableHttp": "yes",
+        "oauth": "yes",
+        "tools": "yes",
+        "resources": "no",
+        "prompts": "yes",
+        "mcpApps": "no",
+        "elicitation": "no",
+        "skills": "no",
+        "tasks": "no"
+      },
       "docsUrl": "https://zed.dev/docs/ai/mcp",
       "config": {
         "file": "~/.config/zed/settings.json",
@@ -518,7 +726,7 @@
       "steps": [
         {
           "id": "add-config",
-          "text": "Open Settings → AI → MCP Servers (or settings.json), add the snippet below, and sign in to {{name}}."
+          "text": "Open Settings \u2192 AI \u2192 MCP Servers (or settings.json), add the snippet below, and sign in to {{name}}."
         }
       ]
     },
@@ -527,8 +735,26 @@
       "name": "OpenClaw & Hermes",
       "maker": "OpenClaw / Nous",
       "kind": "agent-prompt",
-      "platforms": ["web", "mac", "windows", "linux", "ios", "android"],
+      "platforms": [
+        "web",
+        "mac",
+        "windows",
+        "linux",
+        "ios",
+        "android"
+      ],
       "lastVerified": "2026-11-30",
+      "capabilities": {
+        "streamableHttp": "yes",
+        "oauth": "yes",
+        "tools": "yes",
+        "resources": "unknown",
+        "prompts": "unknown",
+        "mcpApps": "no",
+        "elicitation": "unknown",
+        "skills": "unknown",
+        "tasks": "unknown"
+      },
       "steps": [
         {
           "id": "send-prompt",

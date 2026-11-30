@@ -1,7 +1,20 @@
 import { existsSync, statSync } from 'node:fs'
 import { resolve } from 'node:path'
 import registryJson from '../registry.json'
-import type { NormalizedRect, Registry } from '../src/index'
+import type { CapabilityKey, CapabilitySupport, NormalizedRect, Registry } from '../src/index'
+
+const CAPABILITY_KEYS: readonly CapabilityKey[] = [
+  'streamableHttp',
+  'oauth',
+  'tools',
+  'resources',
+  'prompts',
+  'mcpApps',
+  'elicitation',
+  'skills',
+  'tasks',
+]
+const VALID_SUPPORT = new Set<CapabilitySupport>(['yes', 'partial', 'no', 'unknown'])
 
 const ROOT = resolve(import.meta.dir, '..')
 const MAX_WEBP_BYTES = 200 * 1024
@@ -45,6 +58,16 @@ for (const client of registry.clients) {
 
   if (!/^\d{4}-\d{2}-\d{2}$/.test(client.lastVerified)) {
     errors.push(`${client.id}: invalid lastVerified "${client.lastVerified}"`)
+  }
+  if (!client.capabilities) {
+    errors.push(`${client.id}: missing capabilities object`)
+  } else {
+    for (const key of CAPABILITY_KEYS) {
+      const value = client.capabilities[key]
+      if (!VALID_SUPPORT.has(value)) {
+        errors.push(`${client.id}: invalid capabilities.${key} "${String(value)}"`)
+      }
+    }
   }
   if (client.steps.length === 0) errors.push(`${client.id}: must have at least one step`)
 

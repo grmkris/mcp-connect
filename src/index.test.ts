@@ -7,6 +7,7 @@ import {
   buildCliCommand,
   buildConfigSnippet,
   buildDeeplink,
+  filterClientsByCapability,
   interpolateTemplate,
   resolveAssetUrl,
   slugOf,
@@ -113,5 +114,17 @@ describe('templates, CLI, and config snippets', () => {
     expect(resolveAssetUrl('clients/claude/step-2-modal.webp', 'https://cdn.example.com/mcp-connect/')).toBe(
       'https://cdn.example.com/mcp-connect/clients/claude/step-2-modal.webp',
     )
+  })
+})
+
+describe('capabilities matrix', () => {
+  test('every client declares all capability keys and filterClientsByCapability matches expected hosts', () => {
+    expect(registry.clients.every((c) => c.capabilities.streamableHttp === 'yes')).toBe(true)
+    const mcpAppIds = filterClientsByCapability(registry.clients, 'mcpApps').map((c) => c.id)
+    expect(mcpAppIds).toEqual(['claude', 'chatgpt', 'cursor', 'vscode', 'goose'])
+    const skillsStrict = filterClientsByCapability(registry.clients, 'skills', false).map((c) => c.id)
+    expect(skillsStrict).toEqual(['claude', 'vscode', 'claude-code'])
+    const skillsWithPartial = filterClientsByCapability(registry.clients, 'skills', true).map((c) => c.id)
+    expect(skillsWithPartial).toContain('chatgpt')
   })
 })

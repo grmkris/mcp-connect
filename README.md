@@ -41,19 +41,35 @@ Every remote MCP app needs the same setup instructions for Claude, ChatGPT, Grok
 
 ## What's in here
 
-- [`registry.json`](./registry.json) — machine-readable registry of 15 remote-HTTP MCP clients (`lastVerified`, `directUrl`, `deeplink`, `cliTemplate`, `config`, `steps[]` with cropped WebP screenshots, optional short muted MP4/WebM loops, hotspot boxes, and normalized `0..1` live-overlay boxes).
+- [`registry.json`](./registry.json) — machine-readable registry of 15 remote-HTTP MCP clients (`lastVerified`, `capabilities`, `directUrl`, `deeplink`, `cliTemplate`, `config`, `steps[]` with cropped WebP screenshots, hotspot boxes, and normalized `0..1` live-overlay boxes).
 - [`schema/registry.schema.json`](./schema/registry.schema.json) — JSON Schema for `registry.json`.
 - [`clients/`](./clients/) — tightly cropped WebP screenshots (`< 200 KB`) and optional muted H.264 walkthrough clips (`< 1.5 MB`), captured with **empty** modal inputs so any consuming app can overlay its own `{{name}}` and `{{url}}` dynamically.
-- [`src/index.ts`](./src/index.ts) — zero-dependency TypeScript helpers (`buildDeeplink`, `buildActionUrl`, `buildCliCommand`, `buildConfigSnippet`, `interpolateTemplate`, `resolveAssetUrl`).
+- [`src/index.ts`](./src/index.ts) — zero-dependency TypeScript helpers (`buildDeeplink`, `buildActionUrl`, `buildCliCommand`, `buildConfigSnippet`, `filterClientsByCapability`, `interpolateTemplate`, `resolveAssetUrl`).
+- [`llms.txt`](./llms.txt) — paste-ready instructions for coding agents to wire `mcp-connect` into any app.
 
-## Client coverage
+## Client coverage & capabilities
 
-| Category | Clients | Mechanism |
-| --- | --- | --- |
-| **Visual web connectors** | Claude, ChatGPT, Grok, Mistral Le Chat | Direct jump URL + cropped screenshots / optional loops + live `{{name}}`/`{{url}}` overlays *(or official `directoryUrls` override once listed)* |
-| **One-click deep links** | Cursor, VS Code, Goose, LM Studio, Visual Studio | HTTPS redirector (`cursor.com/en/install-mcp`, `vscode.dev/redirect/mcp/install`, `vs-open.link/mcp-install`) or native URI (`goose://extension`, `lmstudio://add_mcp`) |
-| **Form jump + visual** | Raycast | `raycast://extensions/raycast/model-context-protocol/install-mcp-server` |
-| **CLI / config / agent** | Claude Code, Codex, Devin, Windsurf, Zed, OpenClaw & Hermes | Copyable terminal command, JSON snippet, or self-install prompt |
+Different MCP clients support very different slices of the protocol (Tools, Resources, Prompts, MCP Apps UI, Elicitation, Skills, Tasks). `registry.json` tracks each client's verified capabilities (`yes` / `partial` / `no` / `unknown`, cross-checked against the [official MCP extension matrix](https://modelcontextprotocol.io/extensions/client-matrix) and vendor docs) so your app can badge or filter compatible clients via `filterClientsByCapability()`.
+
+| Client | Install | HTTP + OAuth | Tools | Resources | Prompts | MCP Apps (UI) | Elicitation | Skills | Tasks |
+| --- | --- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| **Claude** | Visual web | Yes | Yes | Yes | Yes | **Yes** | ? | **Yes** | **Yes** |
+| **ChatGPT** | Visual web | Yes | Yes | Partial | No | **Yes** | ? | Partial | ? |
+| **Grok** | Visual web + CLI | Yes | Yes | ? | ? | No | ? | ? | ? |
+| **Mistral Le Chat** | Visual web | Yes | Yes | ? | ? | No | **Yes** | ? | ? |
+| **Devin** | Visual web + CLI | Yes | Yes | ? | Yes | No | ? | ? | ? |
+| **Cursor** | One-click link | Yes | Yes | Yes | Yes | **Yes** | **Yes** | ? | ? |
+| **VS Code** | One-click link | Yes | Yes | Yes | Yes | **Yes** | **Yes** | **Yes** | ? |
+| **Goose** | One-click link | Yes | Yes | Yes | Yes | **Yes** | **Yes** | No | ? |
+| **LM Studio** | One-click link | Yes | Yes | No | No | No | No | No | No |
+| **Raycast** | One-click link | Yes | Yes | ? | ? | No | ? | ? | ? |
+| **Claude Code** | CLI | Yes | Yes | Yes | Yes | No | **Yes** | **Yes** | **Yes** |
+| **Codex** | CLI | Yes | Yes | Yes | ? | No | **Yes** | No | ? |
+| **Windsurf** | JSON config | Yes | Yes | Yes | ? | No | ? | ? | ? |
+| **Zed** | JSON config | Yes | Yes | No | Yes | No | No | No | No |
+| **OpenClaw & Hermes** | Agent prompt | Yes | Yes | ? | ? | No | ? | ? | ? |
+
+*(Notice something outdated or newly shipped? Open a PR updating `registry.json` with a link to the client's release notes or docs.)*
 
 ## Quick start (use it for your MCP server)
 

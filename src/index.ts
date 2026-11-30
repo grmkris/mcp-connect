@@ -60,6 +60,31 @@ export interface WalkthroughVideo {
   readonly durationSeconds: number
 }
 
+export type CapabilitySupport = 'yes' | 'partial' | 'no' | 'unknown'
+
+export interface ClientCapabilities {
+  /** Remote Streamable HTTP transport (HTTPS endpoint). */
+  readonly streamableHttp: CapabilitySupport
+  /** OAuth 2.1 sign-in for remote servers. */
+  readonly oauth: CapabilitySupport
+  /** Core MCP Tools (`tools/list`, `tools/call`). */
+  readonly tools: CapabilitySupport
+  /** Core MCP Resources (`resources/list`, `resources/read`). */
+  readonly resources: CapabilitySupport
+  /** Core MCP Prompts (`prompts/list`, `prompts/get`). */
+  readonly prompts: CapabilitySupport
+  /** Interactive inline UI (`io.modelcontextprotocol/ui` / MCP Apps). */
+  readonly mcpApps: CapabilitySupport
+  /** Structured mid-session user input (`elicitation/create` or URL mode). */
+  readonly elicitation: CapabilitySupport
+  /** Skills over MCP (`io.modelcontextprotocol/skills`). */
+  readonly skills: CapabilitySupport
+  /** Long-running async tasks (`io.modelcontextprotocol/tasks`). */
+  readonly tasks: CapabilitySupport
+}
+
+export type CapabilityKey = keyof ClientCapabilities
+
 export interface ClientGuide {
   readonly id: string
   readonly name: string
@@ -67,6 +92,7 @@ export interface ClientGuide {
   readonly kind: ClientKind
   readonly platforms?: readonly Platform[]
   readonly lastVerified: string
+  readonly capabilities: ClientCapabilities
   readonly directUrl?: string
   readonly docsUrl?: string
   readonly deeplink?: DeeplinkBuilderId
@@ -191,3 +217,13 @@ export const buildConfigSnippet = (client: Pick<ClientGuide, 'config'>, server: 
 
 export const resolveAssetUrl = (assetPath: string, baseUrl: string): string =>
   `${baseUrl.replace(/\/+$/, '')}/${assetPath.replace(/^\/+/, '')}`
+
+export const filterClientsByCapability = (
+  clients: readonly ClientGuide[],
+  capability: CapabilityKey,
+  includePartial = true,
+): ClientGuide[] =>
+  clients.filter((client) => {
+    const status = client.capabilities[capability]
+    return status === 'yes' || (includePartial && status === 'partial')
+  })

@@ -515,6 +515,88 @@
         min-height: 18px;
       }
 
+      .matrix-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--surface);
+      }
+
+      table.matrix {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        min-width: 760px;
+      }
+
+      table.matrix th,
+      table.matrix td {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--border);
+        text-align: center;
+        white-space: nowrap;
+      }
+
+      table.matrix th {
+        font-size: 11.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+        background: var(--surface-2);
+      }
+
+      table.matrix th:first-child,
+      table.matrix td:first-child {
+        text-align: left;
+        font-weight: 600;
+        position: sticky;
+        left: 0;
+        background: var(--surface);
+      }
+
+      table.matrix th:first-child {
+        background: var(--surface-2);
+      }
+
+      table.matrix tr:last-child td {
+        border-bottom: none;
+      }
+
+      .cap-pill {
+        display: inline-block;
+        min-width: 44px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 11.5px;
+        font-weight: 600;
+        font-family: var(--mono);
+      }
+
+      .cap-yes {
+        background: rgba(52, 211, 153, 0.14);
+        color: #6ee7b7;
+        border: 1px solid rgba(52, 211, 153, 0.35);
+      }
+
+      .cap-partial {
+        background: rgba(251, 191, 36, 0.14);
+        color: #fcd34d;
+        border: 1px solid rgba(251, 191, 36, 0.35);
+      }
+
+      .cap-no {
+        background: rgba(148, 163, 184, 0.08);
+        color: #7c8799;
+        border: 1px solid rgba(148, 163, 184, 0.2);
+      }
+
+      .cap-unknown {
+        background: transparent;
+        color: #5c6578;
+        border: 1px dashed rgba(148, 163, 184, 0.25);
+      }
+
       footer {
         margin-top: 48px;
         padding-top: 20px;
@@ -639,6 +721,33 @@
         <div id="snippet-cards" class="cards-grid"></div>
       </section>
 
+      <section id="capabilities">
+        <div class="section-head">
+          <h3>Client capabilities matrix</h3>
+          <span>What each MCP client actually supports beyond Tools + OAuth</span>
+        </div>
+        <div id="cap-filters" class="tabs" role="group" aria-label="Filter clients by capability"></div>
+        <div class="matrix-wrap">
+          <table class="matrix">
+            <thead>
+              <tr>
+                <th>Client</th>
+                <th>HTTP</th>
+                <th>OAuth</th>
+                <th>Tools</th>
+                <th>Resources</th>
+                <th>Prompts</th>
+                <th>MCP Apps</th>
+                <th>Elicitation</th>
+                <th>Skills</th>
+                <th>Tasks</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-body"></tbody>
+          </table>
+        </div>
+      </section>
+
       <footer>
         <div>
           Built for <a href="https://swarmm.app">Swarmm</a> and open-sourced under MIT. Zero trackers, static JSON +
@@ -673,6 +782,30 @@
       const exportStatusEl = document.getElementById('export-status')
       const deeplinkCardsEl = document.getElementById('deeplink-cards')
       const snippetCardsEl = document.getElementById('snippet-cards')
+      const capFiltersEl = document.getElementById('cap-filters')
+      const matrixBodyEl = document.getElementById('matrix-body')
+
+      const CAP_COLUMNS = [
+        ['streamableHttp', 'HTTP'],
+        ['oauth', 'OAuth'],
+        ['tools', 'Tools'],
+        ['resources', 'Resources'],
+        ['prompts', 'Prompts'],
+        ['mcpApps', 'MCP Apps'],
+        ['elicitation', 'Elicitation'],
+        ['skills', 'Skills'],
+        ['tasks', 'Tasks'],
+      ]
+      const CAP_FILTERS = [
+        ['all', 'All (15)'],
+        ['mcpApps', 'MCP Apps (UI)'],
+        ['resources', 'Resources'],
+        ['prompts', 'Prompts'],
+        ['elicitation', 'Elicitation'],
+        ['skills', 'Skills'],
+        ['tasks', 'Tasks'],
+      ]
+      let activeCapFilter = 'all'
 
       const params = new URLSearchParams(window.location.search)
       if (params.get('name')) nameInput.value = params.get('name')
@@ -1206,11 +1339,53 @@
         }
       }
 
+      const renderMatrix = () => {
+        if (!registry) return
+        capFiltersEl.textContent = ''
+        for (const [key, label] of CAP_FILTERS) {
+          const btn = document.createElement('button')
+          btn.type = 'button'
+          btn.className = 'tab'
+          btn.textContent = label
+          btn.setAttribute('aria-selected', String(activeCapFilter === key))
+          btn.addEventListener('click', () => {
+            activeCapFilter = key
+            renderMatrix()
+          })
+          capFiltersEl.appendChild(btn)
+        }
+
+        matrixBodyEl.textContent = ''
+        const rows = registry.clients.filter((c) => {
+          if (activeCapFilter === 'all') return true
+          const s = c.capabilities?.[activeCapFilter]
+          return s === 'yes' || s === 'partial'
+        })
+        const labels = { yes: 'Yes', partial: 'Partial', no: 'No', unknown: '?' }
+        for (const client of rows) {
+          const tr = document.createElement('tr')
+          const tdName = document.createElement('td')
+          tdName.textContent = client.name
+          tr.appendChild(tdName)
+          for (const [col] of CAP_COLUMNS) {
+            const td = document.createElement('td')
+            const status = client.capabilities?.[col] || 'unknown'
+            const pill = document.createElement('span')
+            pill.className = `cap-pill cap-${status}`
+            pill.textContent = labels[status] || '?'
+            td.appendChild(pill)
+            tr.appendChild(td)
+          }
+          matrixBodyEl.appendChild(tr)
+        }
+      }
+
       const renderAll = () => {
         syncUrl()
         renderCliBar()
         renderVisualGuide()
         renderCards()
+        renderMatrix()
       }
 
       nameInput.addEventListener('input', renderAll)
