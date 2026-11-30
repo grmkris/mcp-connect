@@ -2,6 +2,8 @@
 
 Open, reusable visual setup guides, client metadata, and verified one-click deep links for connecting **remote HTTP (+ OAuth) MCP servers** across AI clients.
 
+**[Try the live generator →](https://grmkris.github.io/mcp-connect/)** (enter your app name & MCP URL to preview all 15 clients, copy a shareable setup link, or download customized walkthroughs in your browser)
+
 Every remote MCP app needs the same setup instructions for Claude, ChatGPT, Grok, Mistral Le Chat, Devin, Cursor, VS Code, Goose, Raycast, Claude Code, and Codex — and consumer AI UIs rearrange their menus every few months. `mcp-connect` keeps those empty-modal captures, normalized overlay/hotspot coordinates, and deep-link builders in one small, versioned, MIT-licensed repository so any app can consume them natively or export custom walkthrough videos with its own name and URL.
 
 <table>
@@ -45,21 +47,35 @@ Every remote MCP app needs the same setup instructions for Claude, ChatGPT, Grok
 | **Form jump + visual** | Raycast | `raycast://extensions/raycast/model-context-protocol/install-mcp-server` |
 | **CLI / config / agent** | Claude Code, Codex, Devin, Windsurf, Zed, OpenClaw & Hermes | Copyable terminal command, JSON snippet, or self-install prompt |
 
-## Consuming from an app
+## Quick start (use it for your MCP server)
 
-1. **Pin and mirror or load from CDN** (GitHub Pages or jsDelivr `https://cdn.jsdelivr.net/gh/grmkris/mcp-connect@<tag>/...`).
-2. Read `registry.json` (or import `@grmkris/mcp-connect` types + deep-link builders).
-3. Render `steps[]` using your own UI components and translations, displaying each `step.media.image` (or `step.media.video`) with positioned overlays from `overlays[]` (`left: x * 100%`, `top: y * 100%`, `width: w * 100%`, `height: h * 100%`) filled via `interpolateTemplate(overlay.template, server)`.
+### 1. Zero-install browser playground & shareable setup page
 
-## Exporting parameterized walkthrough videos
+Open **[grmkris.github.io/mcp-connect](https://grmkris.github.io/mcp-connect/)** or pre-fill it with query parameters to link directly from your docs:
 
-Generate crisp 30 fps H.264 looping MP4 walkthroughs customized with **your** app name and MCP URL (typing live into the real empty-modal captures for Claude, ChatGPT, Grok, Mistral, and Devin):
-
-```bash
-bun run export --name "Swarmm" --url "https://swarmm.app/mcp" --out ./out --posters --gif
+```text
+https://grmkris.github.io/mcp-connect/?name=Acme&url=https://mcp.acme.dev/mcp
 ```
 
-Requires `python3` with `Pillow` and `ffmpeg`. Pass `--clients claude,chatgpt` to export a subset, `--posters` for completed-state WebP thumbnails, and `--gif` for palette-optimized looping GIFs.
+From the browser you can preview all 15 clients, copy verified deep links / CLI commands / JSON configs, download customized modal PNGs, or record a browser-side `.webm` walkthrough.
+
+### 2. Export 30 fps H.264 MP4s & GIFs in one command (no clone)
+
+Generate crisp 30 fps H.264 looping MP4 walkthroughs (60–115 KB each), WebP posters, and looping GIFs customized with **your** app name and MCP URL (typing live into the real empty-modal captures for Claude, ChatGPT, Grok, Mistral, and Devin):
+
+```bash
+npx github:grmkris/mcp-connect --name "Acme" --url "https://mcp.acme.dev/mcp" --out ./out --posters --gif
+# or with Bun:
+bunx github:grmkris/mcp-connect --name "Acme" --url "https://mcp.acme.dev/mcp" --out ./out --posters --gif
+```
+
+Requires `python3` with `Pillow` (`pip install pillow`) and `ffmpeg`. Pass `--clients claude,chatgpt` to export a subset.
+
+### 3. Consume directly from your app
+
+1. **Pin and mirror or load from CDN** (`https://grmkris.github.io/mcp-connect/registry.json` or pinned jsDelivr `https://cdn.jsdelivr.net/gh/grmkris/mcp-connect@v0.1.0/registry.json`).
+2. Read `registry.json` (or install directly from GitHub: `bun add github:grmkris/mcp-connect#v0.1.0` to import TypeScript types + deep-link builders).
+3. Render `steps[]` using your own UI components and translations, displaying each `step.media.image` (or exported MP4) with positioned overlays from `overlays[]` (`left: x * 100%`, `top: y * 100%`, `width: w * 100%`, `height: h * 100%`) filled via `interpolateTemplate(overlay.template, server)`.
 
 ## Updating a client when its UI changes
 

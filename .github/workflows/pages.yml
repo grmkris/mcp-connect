@@ -27,8 +27,9 @@ jobs:
       - name: Stage static files
         run: |
           mkdir -p _site
+          cp site/index.html _site/index.html
           cp registry.json _site/
-          cp -r schema clients _site/
+          cp -r schema clients examples _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
