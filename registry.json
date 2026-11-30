@@ -87,11 +87,62 @@
       "steps": [
         {
           "id": "open-plugins",
-          "text": "Open chatgpt.com/plugins (or Settings → Apps → Advanced settings → Developer mode), click +, and choose Add custom MCP server."
+          "text": "Open chatgpt.com/plugins, click Add, and choose Add custom MCP server.",
+          "media": {
+            "image": "clients/chatgpt/step-1-add-mcp.webp",
+            "width": 1200,
+            "height": 384,
+            "alt": "ChatGPT Plugins page with the Add menu open and Add custom MCP server shown.",
+            "theme": "dark",
+            "hotspots": [
+              {
+                "x": 0.7392,
+                "y": 0.4968,
+                "w": 0.216,
+                "h": 0.1226,
+                "label": "Add custom MCP server"
+              }
+            ]
+          }
         },
         {
           "id": "paste-url-oauth",
-          "text": "Enter {{name}} and {{url}}, select OAuth, create the connector, and sign in when ChatGPT asks."
+          "text": "Enter {{name}} and {{url}}, keep OAuth selected, check the confirmation box, click Create as a plugin, and sign in when ChatGPT asks.",
+          "media": {
+            "image": "clients/chatgpt/step-2-modal.webp",
+            "width": 900,
+            "height": 1159,
+            "alt": "ChatGPT Add custom MCP server modal showing the Name, Server URL, and OAuth fields.",
+            "theme": "dark",
+            "overlays": [
+              {
+                "x": 0.0726,
+                "y": 0.2325,
+                "w": 0.8549,
+                "h": 0.0421,
+                "template": "{{name}}",
+                "label": "Name"
+              },
+              {
+                "x": 0.0726,
+                "y": 0.4294,
+                "w": 0.8549,
+                "h": 0.0421,
+                "template": "{{url}}",
+                "mono": true,
+                "label": "Server URL"
+              }
+            ],
+            "hotspots": [
+              {
+                "x": 0.6956,
+                "y": 0.9154,
+                "w": 0.2311,
+                "h": 0.0423,
+                "label": "Create as a plugin"
+              }
+            ]
+          }
         }
       ]
     },
@@ -107,11 +158,62 @@
       "steps": [
         {
           "id": "add-custom-connector",
-          "text": "Open Grok Connectors, click New Connector → Custom, and paste {{url}} (or run the CLI command below for Grok Build and Grok Bot)."
+          "text": "Open Grok Connect Apps, select Custom, and click Add a custom connector (or run the CLI command below for Grok Build and Grok Bot).",
+          "media": {
+            "image": "clients/grok/step-1-add-connector.webp",
+            "width": 1200,
+            "height": 487,
+            "alt": "Grok Connect Apps screen on the Custom tab showing the Add a custom connector button.",
+            "theme": "dark",
+            "hotspots": [
+              {
+                "x": 0.5222,
+                "y": 0.7826,
+                "w": 0.1973,
+                "h": 0.0683,
+                "label": "Add a custom connector"
+              }
+            ]
+          }
         },
         {
           "id": "authorize",
-          "text": "Sign in to {{name}} when Grok asks to authorize."
+          "text": "Enter {{name}} and {{url}}, click Add MCP, and sign in to {{name}} when Grok asks to authorize.",
+          "media": {
+            "image": "clients/grok/step-2-modal.webp",
+            "width": 1200,
+            "height": 921,
+            "alt": "Grok Add MCP Server form showing the Name and Server URL fields and Add MCP button.",
+            "theme": "dark",
+            "overlays": [
+              {
+                "x": 0.2936,
+                "y": 0.1867,
+                "w": 0.6544,
+                "h": 0.0414,
+                "template": "{{name}}",
+                "label": "Name"
+              },
+              {
+                "x": 0.2936,
+                "y": 0.3024,
+                "w": 0.6544,
+                "h": 0.0414,
+                "template": "{{url}}",
+                "mono": true,
+                "label": "Server URL"
+              }
+            ],
+            "hotspots": [
+              {
+                "x": 0.8249,
+                "y": 0.9204,
+                "w": 0.1297,
+                "h": 0.0362,
+                "label": "Add MCP"
+              }
+            ]
+          }
         }
       ]
     },

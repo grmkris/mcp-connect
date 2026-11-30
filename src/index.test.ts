@@ -75,13 +75,15 @@ describe('templates, CLI, and config snippets', () => {
     expect(slugOf({ name: 'My Cool App!', url: 'https://example.com/mcp' })).toBe('my-cool-app')
   })
 
-  test('Claude overlay templates interpolate name and url', () => {
-    const claude = registry.clients.find((c) => c.id === 'claude')!
-    const overlays = claude.steps[1]?.media?.overlays ?? []
-    expect(overlays.map((o) => interpolateTemplate(o.template, SWARMM))).toEqual([
-      'Swarmm',
-      'https://swarmm.app/mcp',
-    ])
+  test('Claude, ChatGPT, and Grok overlay templates interpolate name and url', () => {
+    for (const id of ['claude', 'chatgpt', 'grok']) {
+      const client = registry.clients.find((c) => c.id === id)!
+      const overlays = client.steps[1]?.media?.overlays ?? []
+      expect(overlays.map((o) => interpolateTemplate(o.template, SWARMM))).toEqual([
+        'Swarmm',
+        'https://swarmm.app/mcp',
+      ])
+    }
   })
 
   test('CLI and config builders render valid snippets', () => {
