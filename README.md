@@ -2,7 +2,18 @@
 
 Open, reusable visual setup guides, client metadata, and verified one-click deep links for connecting **remote HTTP (+ OAuth) MCP servers** across AI clients.
 
-Every remote MCP app needs the same setup instructions for Claude, ChatGPT, Grok, Mistral Le Chat, Cursor, VS Code, Goose, Raycast, Claude Code, and Codex — and consumer AI UIs rearrange their menus every few months. `mcp-connect` keeps those screenshots, short silent walkthrough clips, overlay coordinates, and deep-link builders in one small, versioned, MIT-licensed repository so any app can consume them natively (with its own design system and i18n).
+Every remote MCP app needs the same setup instructions for Claude, ChatGPT, Grok, Mistral Le Chat, Devin, Cursor, VS Code, Goose, Raycast, Claude Code, and Codex — and consumer AI UIs rearrange their menus every few months. `mcp-connect` keeps those empty-modal captures, normalized overlay/hotspot coordinates, and deep-link builders in one small, versioned, MIT-licensed repository so any app can consume them natively or export custom walkthrough videos with its own name and URL.
+
+<table>
+  <tr>
+    <td><img src="./examples/claude-demo.gif" alt="Parameterized Claude custom connector walkthrough exported for Acme" width="420" /></td>
+    <td><img src="./examples/chatgpt-demo.gif" alt="Parameterized ChatGPT custom MCP server walkthrough exported for Acme" width="420" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Generated with <code>bun run export --name "Acme" --url "https://mcp.acme.dev/mcp"</code></sub></td>
+    <td align="center"><sub>Same empty-modal masters — also covers Grok, Mistral, and Devin</sub></td>
+  </tr>
+</table>
 
 ## What's in here
 
