@@ -6,7 +6,7 @@ Every remote MCP app needs the same setup instructions for Claude, ChatGPT, Grok
 
 ## What's in here
 
-- [`registry.json`](./registry.json) — machine-readable registry of 14 remote-HTTP MCP clients (`lastVerified`, `directUrl`, `deeplink`, `cliTemplate`, `config`, `steps[]` with cropped WebP screenshots, optional short muted MP4/WebM loops, hotspot boxes, and normalized `0..1` live-overlay boxes).
+- [`registry.json`](./registry.json) — machine-readable registry of 15 remote-HTTP MCP clients (`lastVerified`, `directUrl`, `deeplink`, `cliTemplate`, `config`, `steps[]` with cropped WebP screenshots, optional short muted MP4/WebM loops, hotspot boxes, and normalized `0..1` live-overlay boxes).
 - [`schema/registry.schema.json`](./schema/registry.schema.json) — JSON Schema for `registry.json`.
 - [`clients/`](./clients/) — tightly cropped WebP screenshots (`< 200 KB`) and optional muted H.264 walkthrough clips (`< 1.5 MB`), captured with **empty** modal inputs so any consuming app can overlay its own `{{name}}` and `{{url}}` dynamically.
 - [`src/index.ts`](./src/index.ts) — zero-dependency TypeScript helpers (`buildDeeplink`, `buildActionUrl`, `buildCliCommand`, `buildConfigSnippet`, `interpolateTemplate`, `resolveAssetUrl`).
@@ -18,7 +18,7 @@ Every remote MCP app needs the same setup instructions for Claude, ChatGPT, Grok
 | **Visual web connectors** | Claude, ChatGPT, Grok, Mistral Le Chat | Direct jump URL + cropped screenshots / optional loops + live `{{name}}`/`{{url}}` overlays *(or official `directoryUrls` override once listed)* |
 | **One-click deep links** | Cursor, VS Code, Goose, LM Studio, Visual Studio | HTTPS redirector (`cursor.com/en/install-mcp`, `vscode.dev/redirect/mcp/install`, `vs-open.link/mcp-install`) or native URI (`goose://extension`, `lmstudio://add_mcp`) |
 | **Form jump + visual** | Raycast | `raycast://extensions/raycast/model-context-protocol/install-mcp-server` |
-| **CLI / config / agent** | Claude Code, Codex, Windsurf, Zed, OpenClaw & Hermes | Copyable terminal command, JSON snippet, or self-install prompt |
+| **CLI / config / agent** | Claude Code, Codex, Devin, Windsurf, Zed, OpenClaw & Hermes | Copyable terminal command, JSON snippet, or self-install prompt |
 
 ## Consuming from an app
 

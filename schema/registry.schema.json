@@ -116,7 +116,7 @@
             "file": { "type": "string", "minLength": 1 },
             "style": {
               "type": "string",
-              "enum": ["mcpServers-url", "servers-http", "mcpServers-serverUrl", "contextServers-url"]
+              "enum": ["mcpServers-url", "mcpServers-url-http", "servers-http", "mcpServers-serverUrl", "contextServers-url"]
             }
           }
         },

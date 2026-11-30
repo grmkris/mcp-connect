@@ -11,7 +11,12 @@ export type DeeplinkBuilderId =
   | 'visual-studio'
   | 'raycast'
 
-export type ConfigStyle = 'mcpServers-url' | 'servers-http' | 'mcpServers-serverUrl' | 'contextServers-url'
+export type ConfigStyle =
+  | 'mcpServers-url'
+  | 'mcpServers-url-http'
+  | 'servers-http'
+  | 'mcpServers-serverUrl'
+  | 'contextServers-url'
 
 export interface NormalizedRect {
   readonly x: number
@@ -173,6 +178,8 @@ export const buildConfigSnippet = (client: Pick<ClientGuide, 'config'>, server: 
   switch (client.config.style) {
     case 'mcpServers-url':
       return JSON.stringify({ mcpServers: { [slug]: { url: server.url } } }, null, 2)
+    case 'mcpServers-url-http':
+      return JSON.stringify({ mcpServers: { [slug]: { url: server.url, transport: 'http' } } }, null, 2)
     case 'servers-http':
       return JSON.stringify({ servers: { [slug]: { type: 'http', url: server.url } } }, null, 2)
     case 'mcpServers-serverUrl':

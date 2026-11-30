@@ -256,6 +256,28 @@
       ]
     },
     {
+      "id": "devin",
+      "name": "Devin",
+      "maker": "Cognition",
+      "kind": "cli",
+      "platforms": ["web", "mac", "windows", "linux"],
+      "lastVerified": "2026-11-30",
+      "directUrl": "https://app.devin.ai",
+      "docsUrl": "https://docs.devin.ai",
+      "cliTemplate": "devin mcp add --transport http {{slug}} {{url}}\ndevin mcp login {{slug}}",
+      "config": {
+        "file": "~/.config/devin/mcp_config.json",
+        "style": "mcpServers-url-http"
+      },
+      "steps": [
+        {
+          "id": "add-devin-mcp",
+          "text": "Run the CLI commands below, or open Customize → MCPs in Devin to add {{url}} (HTTP transport) and click Authenticate to sign in to {{name}}."
+        }
+      ],
+      "note": "In organizations, choose Personal access so each member signs in with their own account."
+    },
+    {
       "id": "windsurf",
       "name": "Windsurf",
       "maker": "Cognition / Codeium",

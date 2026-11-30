@@ -92,6 +92,14 @@ describe('templates, CLI, and config snippets', () => {
     expect(JSON.parse(buildConfigSnippet(zed, SWARMM)!)).toEqual({
       context_servers: { swarmm: { url: 'https://swarmm.app/mcp' } },
     })
+
+    const devin = registry.clients.find((c) => c.id === 'devin')!
+    expect(buildCliCommand(devin, SWARMM)).toBe(
+      'devin mcp add --transport http swarmm https://swarmm.app/mcp\ndevin mcp login swarmm',
+    )
+    expect(JSON.parse(buildConfigSnippet(devin, SWARMM)!)).toEqual({
+      mcpServers: { swarmm: { url: 'https://swarmm.app/mcp', transport: 'http' } },
+    })
   })
 
   test('resolveAssetUrl joins cleanly regardless of slashes', () => {
