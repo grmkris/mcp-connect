@@ -21,6 +21,7 @@
   },
   "files": [
     "bin/",
+    "llms.txt",
     "registry.json",
     "schema/",
     "clients/",

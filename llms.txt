@@ -1,0 +1,57 @@
+# mcp-connect — Agent Integration Guide
+
+Use this file to add remote HTTP (+ OAuth) MCP client onboarding guides, one-click deep links, CLI/config snippets, and parameterized looping walkthrough videos to any web app or docs site.
+
+## Inputs you need from the user (or their codebase)
+
+1. `APP_NAME` — human display name shown in modals (e.g. `"Acme"`).
+2. `MCP_URL` — public HTTPS Streamable HTTP MCP endpoint (e.g. `"https://mcp.acme.dev/mcp"`).
+3. `APP_SLUG` — lowercase slug for CLI commands and JSON keys (e.g. `"acme"`).
+
+## Step 1: Fetch the registry
+
+Canonical manifest (15 clients, JSON Schema validated, MIT):
+- Latest: `https://grmkris.github.io/mcp-connect/registry.json`
+- Pinned release: `https://cdn.jsdelivr.net/gh/grmkris/mcp-connect@v0.1.0/registry.json`
+- Source repo: `https://github.com/grmkris/mcp-connect`
+
+## Step 2: Export customized walkthrough videos (Claude, ChatGPT, Grok, Mistral, Devin)
+
+Run this one-liner (no clone needed; requires `python3` with `Pillow` and `ffmpeg`) to render 5 crisp 30fps H.264 looping MP4s (60-115 KB each) + completed-state WebP posters with `APP_NAME` and `MCP_URL` typed live into the real empty-modal captures:
+
+```bash
+npx github:grmkris/mcp-connect \
+  --name "$APP_NAME" \
+  --url "$MCP_URL" \
+  --out <your-static-public-dir>/mcp-connect/videos \
+  --posters
+```
+
+Add `--gif` if you need GIFs for Markdown docs instead of `<video>` tags.
+
+Render each video muted, looping, inline (`autoplay loop muted playsinline preload="metadata"` with `poster="<client>.poster.webp"`), with `width="1200" height="760"` and `aspect-ratio: 1200 / 760`.
+
+Fallback if `python3`/`ffmpeg` are unavailable: mirror the empty-modal WebP screenshots listed in `registry.json` (`clients/<id>/step-*.webp`) and position each `overlays[]` rect using `left: x*100%; top: y*100%; width: w*100%; height: h*100%`, replacing `{{name}}` and `{{url}}`.
+
+## Step 3: Wire verified one-click deep links, CLI commands, and configs
+
+Either install types + helpers (`npm install github:grmkris/mcp-connect` or `bun add github:grmkris/mcp-connect`) or copy the zero-dependency functions from `src/index.ts`:
+
+- **Cursor:** `https://cursor.com/en/install-mcp?name=<slug>&config=<base64({"url":"<MCP_URL>"})>`
+- **VS Code:** `https://vscode.dev/redirect/mcp/install?name=<slug>&config=<encodeURIComponent({"type":"http","url":"<MCP_URL>"})>`
+- **Goose:** `goose://extension?url=<url>&type=streamable_http&id=<slug>&name=<name>&description=<name>`
+- **LM Studio:** `lmstudio://add_mcp?name=<slug>&config=<base64({"url":"<MCP_URL>"})>`
+- **Raycast:** `raycast://extensions/raycast/model-context-protocol/install-mcp-server?fallbackText=<url>`
+- **Web connector jump links:**
+  - Claude: `https://claude.ai/settings/connectors`
+  - ChatGPT: `https://chatgpt.com/plugins`
+  - Grok: `https://grok.com/connectors`
+  - Mistral Le Chat: `https://chat.mistral.ai/connections`
+  - Devin: `https://app.devin.ai`
+- **CLI / Config clients:** interpolate `cliTemplate` and `config` from `registry.json` for Claude Code, Codex, Grok CLI, Devin CLI, Windsurf, Zed, and OpenClaw & Hermes.
+
+## Step 4: Match the host app
+
+- Render using the host repo's existing UI framework, styling system, and i18n/translations.
+- Keep `APP_NAME` and `MCP_URL` sourced from the app's existing config/constants rather than duplicating hardcoded strings.
+- Verify the exported video files load cleanly and deep links encode the exact `MCP_URL`.

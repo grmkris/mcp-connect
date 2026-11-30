@@ -28,7 +28,7 @@ jobs:
         run: |
           mkdir -p _site
           cp site/index.html _site/index.html
-          cp registry.json _site/
+          cp registry.json llms.txt _site/
           cp -r schema clients examples _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5

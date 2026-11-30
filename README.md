@@ -2,7 +2,15 @@
 
 Open, reusable visual setup guides, client metadata, and verified one-click deep links for connecting **remote HTTP (+ OAuth) MCP servers** across AI clients.
 
-**[Try the live generator →](https://grmkris.github.io/mcp-connect/)** (enter your app name & MCP URL to preview all 15 clients, copy a shareable setup link, or download customized walkthroughs in your browser)
+**[Try the live generator →](https://grmkris.github.io/mcp-connect/)** · **[Agent instructions (`llms.txt`) →](https://grmkris.github.io/mcp-connect/llms.txt)**
+
+### Let your coding agent set it up
+
+Have a remote MCP server? Paste this into Claude Code, Codex, Cursor, or any coding agent:
+
+```text
+Read https://grmkris.github.io/mcp-connect/llms.txt and add MCP client setup guides (verified deep links + exported looping walkthrough videos for Claude, ChatGPT, Grok, Mistral, and Devin) to this app using our MCP URL and existing UI stack.
+```
 
 Every remote MCP app needs the same setup instructions for Claude, ChatGPT, Grok, Mistral Le Chat, Devin, Cursor, VS Code, Goose, Raycast, Claude Code, and Codex — and consumer AI UIs rearrange their menus every few months. `mcp-connect` keeps those empty-modal captures, normalized overlay/hotspot coordinates, and deep-link builders in one small, versioned, MIT-licensed repository so any app can consume them natively or export custom walkthrough videos with its own name and URL.
 

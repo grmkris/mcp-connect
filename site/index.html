@@ -529,6 +529,7 @@
         </div>
         <nav class="top-links">
           <a href="https://github.com/grmkris/mcp-connect">GitHub</a>
+          <a href="./llms.txt">llms.txt (for agents)</a>
           <a href="./registry.json">registry.json</a>
           <a href="./schema/registry.schema.json">JSON Schema</a>
           <a href="https://github.com/grmkris/mcp-connect/blob/main/clients/README.md">Contribute a client</a>
@@ -564,6 +565,12 @@
           <div>
             <button id="share-btn" class="btn primary" type="button">Copy shareable link</button>
           </div>
+        </div>
+
+        <div class="cli-bar">
+          <span class="cli-label">Paste into your coding agent:</span>
+          <code id="agent-prompt" class="cli-code"></code>
+          <button id="copy-agent-btn" class="btn primary" type="button">Copy prompt</button>
         </div>
 
         <div class="cli-bar">
@@ -638,6 +645,8 @@
     <script>
       const nameInput = document.getElementById('server-name')
       const urlInput = document.getElementById('server-url')
+      const agentPromptEl = document.getElementById('agent-prompt')
+      const copyAgentBtn = document.getElementById('copy-agent-btn')
       const cliExportEl = document.getElementById('cli-export')
       const copyCliBtn = document.getElementById('copy-cli-btn')
       const shareBtn = document.getElementById('share-btn')
@@ -772,6 +781,7 @@
 
       const renderCliBar = () => {
         const server = getServer()
+        agentPromptEl.textContent = `Read https://grmkris.github.io/mcp-connect/llms.txt and add MCP setup guides (deep links + exported looping walkthrough videos for Claude, ChatGPT, Grok, Mistral, and Devin) to this app for "${server.name}" (${server.url}).`
         cliExportEl.textContent = `npx github:grmkris/mcp-connect --name ${shellQuote(server.name)} --url ${shellQuote(server.url)} --out ./mcp-guides --posters --gif`
       }
 
@@ -1196,6 +1206,9 @@
 
       nameInput.addEventListener('input', renderAll)
       urlInput.addEventListener('input', renderAll)
+      copyAgentBtn.addEventListener('click', () =>
+        copyWithFeedback(agentPromptEl.textContent, copyAgentBtn, 'Copy prompt'),
+      )
       copyCliBtn.addEventListener('click', () => copyWithFeedback(cliExportEl.textContent, copyCliBtn, 'Copy'))
       shareBtn.addEventListener('click', () => {
         syncUrl()
