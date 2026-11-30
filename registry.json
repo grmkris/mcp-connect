@@ -1,0 +1,314 @@
+{
+  "$schema": "./schema/registry.schema.json",
+  "version": 1,
+  "updatedAt": "2026-11-30",
+  "clients": [
+    {
+      "id": "claude",
+      "name": "Claude",
+      "maker": "Anthropic",
+      "kind": "web-connector",
+      "platforms": ["web", "mac", "windows"],
+      "lastVerified": "2026-11-30",
+      "directUrl": "https://claude.ai/settings/connectors",
+      "docsUrl": "https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp",
+      "steps": [
+        {
+          "id": "open-add-connector",
+          "text": "Open Plugins (or Settings → Connectors), click Add, and choose Add custom connector.",
+          "media": {
+            "image": "clients/claude/step-1-add-connector.webp",
+            "width": 1200,
+            "height": 400,
+            "alt": "Claude Your plugins screen with the Add menu open and Add custom connector highlighted.",
+            "theme": "dark",
+            "hotspots": [
+              {
+                "x": 0.7569,
+                "y": 0.5,
+                "w": 0.2098,
+                "h": 0.081,
+                "label": "Add custom connector"
+              }
+            ]
+          }
+        },
+        {
+          "id": "paste-url-and-connect",
+          "text": "Enter {{name}} and paste {{url}}, click Continue, and sign in when Claude asks.",
+          "media": {
+            "image": "clients/claude/step-2-modal.webp",
+            "width": 807,
+            "height": 726,
+            "alt": "Claude Add connector modal showing the Name and MCP server URL fields.",
+            "theme": "dark",
+            "overlays": [
+              {
+                "x": 0.0756,
+                "y": 0.3333,
+                "w": 0.8501,
+                "h": 0.051,
+                "template": "{{name}}",
+                "label": "Name"
+              },
+              {
+                "x": 0.0756,
+                "y": 0.4683,
+                "w": 0.8501,
+                "h": 0.0523,
+                "template": "{{url}}",
+                "mono": true,
+                "label": "MCP server URL"
+              }
+            ],
+            "hotspots": [
+              {
+                "x": 0.7398,
+                "y": 0.865,
+                "w": 0.1846,
+                "h": 0.0523,
+                "label": "Continue"
+              }
+            ]
+          }
+        }
+      ],
+      "note": "On Team and Enterprise plans, an organization owner adds custom connectors under Organization settings → Connectors before members connect."
+    },
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "maker": "OpenAI",
+      "kind": "web-connector",
+      "platforms": ["web", "mac", "windows"],
+      "lastVerified": "2026-11-30",
+      "directUrl": "https://chatgpt.com/plugins",
+      "docsUrl": "https://platform.openai.com/docs/mcp",
+      "steps": [
+        {
+          "id": "open-plugins",
+          "text": "Open chatgpt.com/plugins (or Settings → Apps → Advanced settings → Developer mode), click +, and choose Add custom MCP server."
+        },
+        {
+          "id": "paste-url-oauth",
+          "text": "Enter {{name}} and {{url}}, select OAuth, create the connector, and sign in when ChatGPT asks."
+        }
+      ]
+    },
+    {
+      "id": "grok",
+      "name": "Grok",
+      "maker": "xAI",
+      "kind": "web-connector",
+      "platforms": ["web", "mac", "windows", "linux"],
+      "lastVerified": "2026-11-30",
+      "directUrl": "https://grok.com/connectors",
+      "cliTemplate": "grok mcp add {{slug}} {{url}}",
+      "steps": [
+        {
+          "id": "add-custom-connector",
+          "text": "Open Grok Connectors, click New Connector → Custom, and paste {{url}} (or run the CLI command below for Grok Build and Grok Bot)."
+        },
+        {
+          "id": "authorize",
+          "text": "Sign in to {{name}} when Grok asks to authorize."
+        }
+      ]
+    },
+    {
+      "id": "mistral",
+      "name": "Mistral Le Chat",
+      "maker": "Mistral AI",
+      "kind": "web-connector",
+      "platforms": ["web"],
+      "lastVerified": "2026-11-30",
+      "directUrl": "https://chat.mistral.ai",
+      "steps": [
+        {
+          "id": "open-connectors",
+          "text": "Open Le Chat, go to Intelligence → Connectors → + Add Connector → Custom MCP, and paste {{url}}."
+        },
+        {
+          "id": "authorize",
+          "text": "Save and sign in to {{name}} when Mistral asks."
+        }
+      ]
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "maker": "Anysphere",
+      "kind": "deeplink",
+      "platforms": ["mac", "windows", "linux"],
+      "lastVerified": "2026-11-30",
+      "docsUrl": "https://cursor.com/docs/mcp",
+      "deeplink": "cursor",
+      "config": {
+        "file": ".cursor/mcp.json",
+        "style": "mcpServers-url"
+      },
+      "steps": [
+        {
+          "id": "install-cursor",
+          "text": "Click Install in Cursor, or add the snippet below to .cursor/mcp.json. Cursor prompts you to sign in to {{name}}."
+        }
+      ]
+    },
+    {
+      "id": "vscode",
+      "name": "VS Code",
+      "maker": "Microsoft",
+      "kind": "deeplink",
+      "platforms": ["mac", "windows", "linux"],
+      "lastVerified": "2026-11-30",
+      "docsUrl": "https://code.visualstudio.com/docs/copilot/chat/mcp-servers",
+      "deeplink": "vscode",
+      "config": {
+        "file": ".vscode/mcp.json",
+        "style": "servers-http"
+      },
+      "steps": [
+        {
+          "id": "install-vscode",
+          "text": "Click Install in VS Code, or add the snippet below to .vscode/mcp.json (or run MCP: Add Server). VS Code prompts you to sign in to {{name}}."
+        }
+      ]
+    },
+    {
+      "id": "goose",
+      "name": "Goose",
+      "maker": "Block",
+      "kind": "deeplink",
+      "platforms": ["mac", "windows", "linux"],
+      "lastVerified": "2026-11-30",
+      "docsUrl": "https://block.github.io/goose/docs/getting-started/using-extensions",
+      "deeplink": "goose",
+      "steps": [
+        {
+          "id": "install-goose",
+          "text": "Click Install in Goose to add {{name}} as a remote Streamable HTTP extension and complete OAuth sign-in."
+        }
+      ]
+    },
+    {
+      "id": "lm-studio",
+      "name": "LM Studio",
+      "maker": "LM Studio",
+      "kind": "deeplink",
+      "platforms": ["mac", "windows", "linux"],
+      "lastVerified": "2026-11-30",
+      "deeplink": "lm-studio",
+      "config": {
+        "file": "~/.lmstudio/mcp.json",
+        "style": "mcpServers-url"
+      },
+      "steps": [
+        {
+          "id": "install-lm-studio",
+          "text": "Click Install in LM Studio, or add the snippet below to ~/.lmstudio/mcp.json."
+        }
+      ]
+    },
+    {
+      "id": "raycast",
+      "name": "Raycast",
+      "maker": "Raycast",
+      "kind": "deeplink",
+      "platforms": ["mac", "windows"],
+      "lastVerified": "2026-11-30",
+      "docsUrl": "https://manual.raycast.com/model-context-protocol",
+      "deeplink": "raycast",
+      "steps": [
+        {
+          "id": "install-raycast",
+          "text": "Open Install MCP Server in Raycast, choose HTTP transport, paste {{url}}, pick Dynamic OAuth, and sign in to {{name}}."
+        }
+      ]
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "maker": "Anthropic",
+      "kind": "cli",
+      "platforms": ["mac", "windows", "linux"],
+      "lastVerified": "2026-11-30",
+      "cliTemplate": "claude mcp add --transport http {{slug}} {{url}}",
+      "steps": [
+        {
+          "id": "run-cli",
+          "text": "Run the command below in your terminal, then type /mcp in Claude Code and sign in to {{name}}."
+        }
+      ]
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "maker": "OpenAI",
+      "kind": "cli",
+      "platforms": ["mac", "windows", "linux"],
+      "lastVerified": "2026-11-30",
+      "cliTemplate": "codex mcp add {{slug}} --url {{url}}\ncodex mcp login {{slug}}",
+      "steps": [
+        {
+          "id": "run-cli",
+          "text": "Run these commands in your terminal; the second opens {{name}} to sign in."
+        }
+      ]
+    },
+    {
+      "id": "windsurf",
+      "name": "Windsurf",
+      "maker": "Cognition / Codeium",
+      "kind": "config",
+      "platforms": ["mac", "windows", "linux"],
+      "lastVerified": "2026-11-30",
+      "config": {
+        "file": "~/.codeium/windsurf/mcp_config.json",
+        "style": "mcpServers-serverUrl"
+      },
+      "steps": [
+        {
+          "id": "add-config",
+          "text": "Open Cascade MCP settings, add the snippet below, refresh MCP servers, and sign in to {{name}}."
+        }
+      ]
+    },
+    {
+      "id": "zed",
+      "name": "Zed",
+      "maker": "Zed Industries",
+      "kind": "config",
+      "platforms": ["mac", "linux"],
+      "lastVerified": "2026-11-30",
+      "docsUrl": "https://zed.dev/docs/ai/mcp",
+      "config": {
+        "file": "~/.config/zed/settings.json",
+        "style": "contextServers-url"
+      },
+      "steps": [
+        {
+          "id": "add-config",
+          "text": "Open Settings → AI → MCP Servers (or settings.json), add the snippet below, and sign in to {{name}}."
+        }
+      ]
+    },
+    {
+      "id": "openclaw-hermes",
+      "name": "OpenClaw & Hermes",
+      "maker": "OpenClaw / Nous",
+      "kind": "agent-prompt",
+      "platforms": ["web", "mac", "windows", "linux", "ios", "android"],
+      "lastVerified": "2026-11-30",
+      "steps": [
+        {
+          "id": "send-prompt",
+          "text": "Send the self-install prompt to your OpenClaw or Hermes bot on Telegram, WhatsApp, or Discord, or add {{url}} as a remote HTTP MCP server."
+        },
+        {
+          "id": "authorize",
+          "text": "Open the sign-in link your bot returns and allow {{name}}."
+        }
+      ]
+    }
+  ]
+}

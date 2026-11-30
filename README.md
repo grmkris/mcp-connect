@@ -1,0 +1,35 @@
+# mcp-connect
+
+Open, reusable visual setup guides, client metadata, and verified one-click deep links for connecting **remote HTTP (+ OAuth) MCP servers** across AI clients.
+
+Every remote MCP app needs the same setup instructions for Claude, ChatGPT, Grok, Mistral Le Chat, Cursor, VS Code, Goose, Raycast, Claude Code, and Codex — and consumer AI UIs rearrange their menus every few months. `mcp-connect` keeps those screenshots, short silent walkthrough clips, overlay coordinates, and deep-link builders in one small, versioned, MIT-licensed repository so any app can consume them natively (with its own design system and i18n).
+
+## What's in here
+
+- [`registry.json`](./registry.json) — machine-readable registry of 14 remote-HTTP MCP clients (`lastVerified`, `directUrl`, `deeplink`, `cliTemplate`, `config`, `steps[]` with cropped WebP screenshots, optional short muted MP4/WebM loops, hotspot boxes, and normalized `0..1` live-overlay boxes).
+- [`schema/registry.schema.json`](./schema/registry.schema.json) — JSON Schema for `registry.json`.
+- [`clients/`](./clients/) — tightly cropped WebP screenshots (`< 200 KB`) and optional muted H.264 walkthrough clips (`< 1.5 MB`), captured with **empty** modal inputs so any consuming app can overlay its own `{{name}}` and `{{url}}` dynamically.
+- [`src/index.ts`](./src/index.ts) — zero-dependency TypeScript helpers (`buildDeeplink`, `buildActionUrl`, `buildCliCommand`, `buildConfigSnippet`, `interpolateTemplate`, `resolveAssetUrl`).
+
+## Client coverage
+
+| Category | Clients | Mechanism |
+| --- | --- | --- |
+| **Visual web connectors** | Claude, ChatGPT, Grok, Mistral Le Chat | Direct jump URL + cropped screenshots / optional loops + live `{{name}}`/`{{url}}` overlays *(or official `directoryUrls` override once listed)* |
+| **One-click deep links** | Cursor, VS Code, Goose, LM Studio, Visual Studio | HTTPS redirector (`cursor.com/en/install-mcp`, `vscode.dev/redirect/mcp/install`, `vs-open.link/mcp-install`) or native URI (`goose://extension`, `lmstudio://add_mcp`) |
+| **Form jump + visual** | Raycast | `raycast://extensions/raycast/model-context-protocol/install-mcp-server` |
+| **CLI / config / agent** | Claude Code, Codex, Windsurf, Zed, OpenClaw & Hermes | Copyable terminal command, JSON snippet, or self-install prompt |
+
+## Consuming from an app
+
+1. **Pin and mirror or load from CDN** (GitHub Pages or jsDelivr `https://cdn.jsdelivr.net/gh/grmkris/mcp-connect@<tag>/...`).
+2. Read `registry.json` (or import `@grmkris/mcp-connect` types + deep-link builders).
+3. Render `steps[]` using your own UI components and translations, displaying each `step.media.image` (or `step.media.video`) with positioned overlays from `overlays[]` (`left: x * 100%`, `top: y * 100%`, `width: w * 100%`, `height: h * 100%`) filled via `interpolateTemplate(overlay.template, server)`.
+
+## Updating a client when its UI changes
+
+See [`clients/README.md`](./clients/README.md) for capture guidelines, crop/overlay conventions, and `bun run optimize`.
+
+```bash
+bun run check   # validates registry.json, asset budgets, overlay bounds, and runs unit tests
+```
