@@ -224,15 +224,66 @@
       "kind": "web-connector",
       "platforms": ["web"],
       "lastVerified": "2026-11-30",
-      "directUrl": "https://chat.mistral.ai",
+      "directUrl": "https://chat.mistral.ai/connections",
       "steps": [
         {
           "id": "open-connectors",
-          "text": "Open Le Chat, go to Intelligence → Connectors → + Add Connector → Custom MCP, and paste {{url}}."
+          "text": "Open Connectors (Context → Connectors), click New connector, and choose Add custom connector.",
+          "media": {
+            "image": "clients/mistral/step-1-add-connector.webp",
+            "width": 1200,
+            "height": 306,
+            "alt": "Mistral Connectors screen with the New connector menu open and Add custom connector highlighted.",
+            "theme": "dark",
+            "hotspots": [
+              {
+                "x": 0.8072,
+                "y": 0.4514,
+                "w": 0.1459,
+                "h": 0.1041,
+                "label": "Add custom connector"
+              }
+            ]
+          }
         },
         {
           "id": "authorize",
-          "text": "Save and sign in to {{name}} when Mistral asks."
+          "text": "Paste {{url}} into Server, enter {{name}} as Title, keep Authentication on Auto-detect, click Add connector, and sign in when Mistral asks.",
+          "media": {
+            "image": "clients/mistral/step-2-modal.webp",
+            "width": 900,
+            "height": 1332,
+            "alt": "Mistral Add custom connector panel showing the Server, Title, and Auto-detect authentication fields.",
+            "theme": "dark",
+            "overlays": [
+              {
+                "x": 0.1297,
+                "y": 0.1478,
+                "w": 0.8234,
+                "h": 0.0417,
+                "template": "{{url}}",
+                "mono": true,
+                "label": "Server"
+              },
+              {
+                "x": 0.0391,
+                "y": 0.2365,
+                "w": 0.9227,
+                "h": 0.0417,
+                "template": "{{name}}",
+                "label": "Title"
+              }
+            ],
+            "hotspots": [
+              {
+                "x": 0.7531,
+                "y": 0.9446,
+                "w": 0.2086,
+                "h": 0.038,
+                "label": "Add connector"
+              }
+            ]
+          }
         }
       ]
     },
@@ -373,8 +424,63 @@
       },
       "steps": [
         {
+          "id": "open-devin-mcps",
+          "text": "In Devin, open Customizations → MCPs, click +, and choose Add custom MCP (or run the Devin CLI commands below).",
+          "media": {
+            "image": "clients/devin/step-1-add-mcp.webp",
+            "width": 1200,
+            "height": 282,
+            "alt": "Devin Customizations MCPs screen with the + menu open and Add custom MCP highlighted.",
+            "theme": "dark",
+            "hotspots": [
+              {
+                "x": 0.7515,
+                "y": 0.3645,
+                "w": 0.2053,
+                "h": 0.1113,
+                "label": "Add custom MCP"
+              }
+            ]
+          }
+        },
+        {
           "id": "add-devin-mcp",
-          "text": "Run the CLI commands below, or open Customize → MCPs in Devin to add {{url}} (HTTP transport) and click Authenticate to sign in to {{name}}."
+          "text": "Enter {{name}}, switch Transport type to HTTP, paste {{url}} into Server URL, click Add, and complete OAuth sign-in.",
+          "media": {
+            "image": "clients/devin/step-2-modal.webp",
+            "width": 1000,
+            "height": 897,
+            "alt": "Devin Add a custom MCP panel with Server name, HTTP transport, Server URL, and Automatic authentication.",
+            "theme": "dark",
+            "overlays": [
+              {
+                "x": 0.0644,
+                "y": 0.2538,
+                "w": 0.8756,
+                "h": 0.049,
+                "template": "{{name}}",
+                "label": "Server name"
+              },
+              {
+                "x": 0.6386,
+                "y": 0.8,
+                "w": 0.3007,
+                "h": 0.049,
+                "template": "{{url}}",
+                "mono": true,
+                "label": "Server URL"
+              }
+            ],
+            "hotspots": [
+              {
+                "x": 0.9183,
+                "y": 0.0234,
+                "w": 0.0575,
+                "h": 0.0379,
+                "label": "Add"
+              }
+            ]
+          }
         }
       ],
       "note": "In organizations, choose Personal access so each member signs in with their own account."

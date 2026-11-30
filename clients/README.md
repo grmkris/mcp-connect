@@ -18,6 +18,6 @@ When an AI client rearranges its connector UI, updating it here fixes every app 
 | Claude | `step-1-add-connector.webp`, `step-2-modal.webp` | pending | 2026-11-30 |
 | ChatGPT | `step-1-add-mcp.webp`, `step-2-modal.webp` | pending | 2026-11-30 |
 | Grok | `step-1-add-connector.webp`, `step-2-modal.webp` | pending | 2026-11-30 |
-| Mistral Le Chat | pending (`Intelligence → Connectors → Custom MCP`) | pending | 2026-11-30 |
-| Devin | pending (`Customize → MCPs → Add custom MCP server`) | optional | 2026-11-30 |
+| Mistral Le Chat | `step-1-add-connector.webp`, `step-2-modal.webp` | pending | 2026-11-30 |
+| Devin | `step-1-add-mcp.webp`, `step-2-modal.webp` | optional | 2026-11-30 |
 | Raycast | pending (`Install MCP Server` HTTP + Dynamic OAuth form) | optional | 2026-11-30 |
